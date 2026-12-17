@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagsheet: Bulk QR Code Generator and Printable QR Label Sheets</title>
+<meta name="description" content="Turn a spreadsheet into hundreds of QR codes and print-ready Avery label sheets. Runs in your browser: no sign-up, nothing uploaded, and static codes that never expire.">
+<link rel="canonical" href="./">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tagsheet","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Pro (monthly)"}],"description":"Bulk QR code generator that turns spreadsheet rows into QR codes and printable label sheets, entirely in the browser."}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">▦</span> Tagsheet</a>
+  <nav><a href="#tool">Generator</a><a href="#pricing">Pricing</a><a href="guides/">Guides</a><a href="#faq">FAQ</a></nav>
+  <span id="pro-badge" class="badge" hidden>PRO</span>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Spreadsheet in. Print-ready QR labels out.</h1>
+  <p>Paste a column from Excel or Google Sheets, or upload a CSV, and get one QR code per row: as a ZIP of images or as Avery label sheets ready to print. Everything runs in your browser, so your data never leaves your computer and your codes never expire.</p>
+</section>
+
+<section id="tool" class="tool">
+  <div class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-mode="bulk" aria-selected="true">Bulk from spreadsheet</button>
+    <button role="tab" class="tab" data-mode="single" aria-selected="false">Single code</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <!-- BULK INPUT -->
+      <div id="bulk-input">
+        <label class="lbl" for="bulk-text">Paste rows (from Excel, Sheets or plain text)</label>
+        <textarea id="bulk-text" rows="8" spellcheck="false" placeholder="ASSET-0001	Laptop - Room 204&#10;ASSET-0002	Projector - Room 110&#10;ASSET-0003	Microscope - Lab B"></textarea>
+        <div class="row">
+          <label class="file">Or upload CSV <input type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv"></label>
+          <label class="chk"><input type="checkbox" id="has-header"> First row is a header</label>
+        </div>
+        <label class="lbl" for="content-tpl">QR content <span class="hint">use {1}, {2}… for columns, or {Header}</span></label>
+        <input id="content-tpl" type="text" value="{1}" spellcheck="false">
+        <label class="lbl" for="caption-tpl">Caption printed under each code <span class="hint">optional</span></label>
+        <input id="caption-tpl" type="text" value="{1} {2}" spellcheck="false">
+        <p id="bulk-status" class="status"></p>
+      </div>
+
+      <!-- SINGLE INPUT -->
+      <div id="single-input" hidden>
+        <label class="lbl" for="single-type">Type</label>
+        <select id="single-type">
+          <option value="text">Website or text</option>
+          <option value="wifi">Wi-Fi network</option>
+          <option value="email">Email</option>
+          <option value="tel">Phone number</option>
+        </select>
+        <div data-type="text"><label class="lbl" for="s-text">URL or text</label><input id="s-text" type="text" value="https://example.com"></div>
+        <div data-type="wifi" hidden>
+          <label class="lbl" for="s-ssid">Network name (SSID)</label><input id="s-ssid" type="text">
+          <label class="lbl" for="s-pass">Password</label><input id="s-pass" type="text">
+          <label class="lbl" for="s-sec">Security</label>
+          <select id="s-sec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option></select>
+          <label class="chk"><input type="checkbox" id="s-hidden"> Hidden network</label>
+        </div>
+        <div data-type="email" hidden>
+          <label class="lbl" for="s-email">Email address</label><input id="s-email" type="email">
+          <label class="lbl" for="s-subj">Subject</label><input id="s-subj" type="text">
+        </div>
+        <div data-type="tel" hidden><label class="lbl" for="s-tel">Phone number</label><input id="s-tel" type="tel" placeholder="+1 555 123 4567"></div>
+        <label class="lbl" for="single-caption">Caption <span class="hint">optional, used on label sheets</span></label>
+        <input id="single-caption" type="text">
+      </div>
+
+      <details class="style" open>
+        <summary>Style</summary>
+        <div class="row">
+          <label>Error correction
+            <select id="ecc"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select>
+          </label>
+          <label>Quiet zone
+            <select id="quiet"><option value="4" selected>4 modules (standard)</option><option value="2">2 modules</option><option value="1">1 module</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Code colour <input type="color" id="fg" value="#000000" data-pro></label>
+          <label>Background <input type="color" id="bg" value="#ffffff" data-pro></label>
+          <label class="file">Logo <input type="file" id="logo-file" accept="image/png,image/jpeg" data-pro></label>
+          <button type="button" id="logo-clear" class="link" hidden>remove logo</button>
+        </div>
+        <p id="style-warn" class="warn" hidden></p>
+      </details>
+    </div>
+
+    <div class="panel out">
+      <div class="actions first">
+        <label>PNG size
+          <select id="png-size"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select>
+        </label>
+        <button id="dl-png" class="btn">Download PNG</button>
+        <button id="dl-svg" class="btn ghost" data-pro>SVG</button>
+      </div>
+      <div class="actions">
+        <label>Label sheet
+          <select id="template"></select>
+        </label>
+        <button id="dl-pdf" class="btn primary">Download label PDF</button>
+      </div>
+      <div id="custom-grid" class="custom" hidden>
+        <label>Columns <input id="cg-cols" type="number" min="1" max="12" value="4"></label>
+        <label>Rows <input id="cg-rows" type="number" min="1" max="20" value="5"></label>
+        <label>Page <select id="cg-page"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+      </div>
+      <details class="calib">
+        <summary>Printer alignment</summary>
+        <p class="hint">Print one test sheet on plain paper and hold it over a label sheet. If it's off, nudge it here (millimetres; positive values move right or down). Print at 100% / "Actual size".</p>
+        <label>Right <input id="off-x" type="number" step="0.5" value="0"></label>
+        <label>Down <input id="off-y" type="number" step="0.5" value="0"></label>
+        <label class="chk"><input type="checkbox" id="outline"> Draw label outlines (for test prints)</label>
+      </details>
+      <p id="out-status" class="status"></p>
+      <div id="preview" class="preview" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <h2>Pricing</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <p class="price">$0</p>
+      <ul>
+        <li>Unlimited single codes (PNG)</li>
+        <li>Bulk up to <span class="free-limit">25</span> rows per batch</li>
+        <li>ZIP of PNGs and label-sheet PDFs</li>
+        <li>Black on white, small footer on PDFs</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <p class="price"><span class="pro-price">$9/month</span></p>
+      <ul>
+        <li>Unlimited rows per batch</li>
+        <li>SVG export for print shops and engravers</li>
+        <li>Custom colours and your logo in the code</li>
+        <li>Custom label grids, no PDF footer</li>
+      </ul>
+      <a id="buy" class="btn primary" href="#" target="_blank" rel="noopener">Get Pro</a>
+      <form id="license-form" class="license">
+        <label class="lbl" for="license-key">Already subscribed? Enter your license key</label>
+        <div class="row"><input id="license-key" type="text" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Activate</button></div>
+        <p id="license-status" class="status"></p>
+      </form>
+      <p id="license-active" class="status" hidden>Pro is active on this browser (<span id="license-mask"></span>). <a id="portal" href="#" target="_blank" rel="noopener">Manage subscription</a> · <button type="button" id="deactivate" class="link">Remove key</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <details><summary>Do the QR codes expire?</summary><p>No. These are static codes: the content is encoded in the pattern itself, with no redirect server in between. They keep working as long as the link or text they contain is valid, even if you cancel Pro or this site disappears.</p></details>
+  <details><summary>Is my spreadsheet uploaded anywhere?</summary><p>No. Codes, ZIPs and PDFs are generated by JavaScript in your browser. The only network request the site makes is the license check when you activate Pro.</p></details>
+  <details><summary>Which label sheets are supported?</summary><p>Avery 5160, 5163 and 5167 (US Letter), Avery L7160 and L7163 (A4), and plain grids on Letter or A4. Pro adds a custom column/row grid. Always print at 100% scale, and print one test page on plain paper first.</p></details>
+  <details><summary>How big should a printed QR code be?</summary><p>Smaller codes are harder to scan, especially when they hold long URLs. Keep the content short, and test-scan a printed sample at the size you'll use before printing a full batch.</p></details>
+  <details><summary>Can I add a logo?</summary><p>Yes, with Pro. The logo covers the centre of the code, so Tagsheet switches to the highest error-correction level automatically. Always test-scan before printing in bulk.</p></details>
+  <details><summary>Captions in non-Latin scripts?</summary><p>The PDF captions use a standard font that covers Western European characters. The QR codes themselves encode any text (UTF-8), including emoji and non-Latin scripts.</p></details>
+  <details><summary>How do I cancel?</summary><p>Use the "Manage subscription" link above (or the link in your receipt email). Your codes keep working after you cancel.</p></details>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Tagsheet · <a href="guides/">Guides</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <span id="support"></span></p>
+  <p class="hint">"QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Avery is a trademark of its owner; Tagsheet is not affiliated with Avery.</p>
+</footer>
+
+<div id="upsell" class="modal" hidden>
+  <div class="modal-box">
+    <h3>That's a Pro feature</h3>
+    <p id="upsell-msg"></p>
+    <div class="row"><a id="upsell-buy" class="btn primary" href="#" target="_blank" rel="noopener">Get Pro</a><button class="btn ghost" id="upsell-close">Not now</button></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/qrcode_UTF8.js"></script>
+<script src="vendor/papaparse.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/license.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

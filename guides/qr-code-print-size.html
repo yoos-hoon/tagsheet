@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Size Should a Printed QR Code Be? | Tagsheet</title>
+<meta name="description" content="How content length, error correction and scanning distance affect the smallest QR code that still scans, and how to test before printing a batch.">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What Size Should a Printed QR Code Be?", "description": "How content length, error correction and scanning distance affect the smallest QR code that still scans, and how to test before printing a batch.", "dateModified": "2026-12-17"}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">▦</span> Tagsheet</a>
+  <nav><a href="../#tool">Generator</a><a href="../#pricing">Pricing</a><a href="../guides/">Guides</a><a href="../#faq">FAQ</a></nav>
+</header>
+<main class="article">
+<h1>What Size Should a Printed QR Code Be?</h1>
+<p class="hint">Updated 2026-12-17</p>
+
+<p>There's no single minimum size. What matters is how big each little square (module) ends up, and that depends on three things.</p>
+<h2>1. How much you encode</h2>
+<p>More characters means more modules in the same area, so each module is smaller. A short ID like <code>A-1042</code> makes a much coarser code than a 120-character URL. Shorten what you encode before you shrink the print.</p>
+<h2>2. Error correction</h2>
+<p>Higher error correction (Q or H) lets a damaged or partly covered code still scan, but adds modules. For clean indoor labels, Medium is a good default; use High for codes with a logo or labels that will get scuffed.</p>
+<h2>3. Scanning distance</h2>
+<p>A widely used rule of thumb is that a code should be about one-tenth as wide as the distance it's scanned from. A code read from 1 m away should be roughly 10 cm across. Treat that as a starting point, not a guarantee.</p>
+<h2>Test before you print the batch</h2>
+<ol>
+<li>Generate your longest code, the worst case.</li>
+<li>Print one sheet at <b>100% scale</b> on the paper or labels you'll use.</li>
+<li>Scan it with an older phone, in the lighting where it'll be used.</li>
+</ol>
+<p>Keep the white margin (the "quiet zone") around the code. Cropping it is a common reason printed codes fail.</p>
+
+<div class="cta"><b>Make yours now.</b> Paste a column from your spreadsheet into the
+<a href="../#tool">free generator</a>: no sign-up, nothing uploaded, codes that never expire.</div>
+<h2>Related guides</h2><ul><li><a href="qr-code-asset-tags.html">QR Code Asset Tags for Equipment Inventory</a></li><li><a href="qr-codes-from-google-sheets.html">Generate QR Codes from Google Sheets (No Add-on Needed)</a></li><li><a href="do-qr-codes-expire.html">Do QR Codes Expire? Static vs Dynamic QR Codes Explained</a></li></ul>
+</main>
+<footer class="foot">
+  <p>Tagsheet · <a href="../guides/">Guides</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+  <p class="hint">"QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Avery is a trademark of its owner; Tagsheet is not affiliated with Avery.</p>
+</footer>
+</body>
+</html>

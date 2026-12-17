@@ -1,0 +1,6 @@
+Third-party libraries bundled in this folder (all used unmodified):
+- qrcode-generator 2.0.4 (qrcode.js, qrcode_UTF8.js) - MIT License, (c) 2009 Kazuhiko Arase
+- jsPDF 4.2.1 (jspdf.umd.min.js) - MIT License, (c) 2010-2025 James Hall, yWorks GmbH
+- JSZip 3.10.2 (jszip.min.js) - MIT License (dual MIT/GPLv3; used under MIT), (c) Stuart Knightley
+- Papa Parse 5.7.2 (papaparse.min.js) - MIT License, (c) Matt Holt
+"QR Code" is a registered trademark of DENSO WAVE INCORPORATED.

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make Bulk QR Codes from an Excel Spreadsheet | Tagsheet</title>
+<meta name="description" content="Turn every row of an Excel sheet into its own QR code, then download them as images or print them on label sheets. Free, no sign-up, runs in your browser.">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Make Bulk QR Codes from an Excel Spreadsheet", "description": "Turn every row of an Excel sheet into its own QR code, then download them as images or print them on label sheets. Free, no sign-up, runs in your browser.", "dateModified": "2026-12-17"}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">▦</span> Tagsheet</a>
+  <nav><a href="../#tool">Generator</a><a href="../#pricing">Pricing</a><a href="../guides/">Guides</a><a href="../#faq">FAQ</a></nav>
+</header>
+<main class="article">
+<h1>How to Make Bulk QR Codes from an Excel Spreadsheet</h1>
+<p class="hint">Updated 2026-12-17</p>
+
+<p>If you have a list in Excel (asset IDs, product URLs, ticket numbers, student IDs) you can turn every row into its own QR code in about a minute, without a plugin or macro.</p>
+<h2>Steps</h2>
+<ol>
+<li>In Excel, select the cells you want (one or more columns) and copy them (Ctrl+C / Cmd+C).</li>
+<li>Open the <a href="../#tool">Tagsheet generator</a> and paste into the <b>Paste rows</b> box. Columns copied from Excel arrive tab-separated, and Tagsheet reads them as separate columns.</li>
+<li>If your first row holds column names, tick <b>First row is a header</b>.</li>
+<li>Set <b>QR content</b>. <code>{1}</code> means "the first column". You can add text around it, for example <code>https://inventory.example.com/item/{1}</code>, or use a header name such as <code>{AssetID}</code>.</li>
+<li>Set the <b>caption</b> that should print next to each code, such as <code>{1} {2}</code>.</li>
+<li>Download a ZIP of PNG images, or pick a label sheet and download a print-ready PDF.</li>
+</ol>
+<h2>Prefer a file?</h2>
+<p>In Excel choose <b>File &rarr; Save As &rarr; CSV UTF-8</b>, then use <b>Upload CSV</b>. Saving as "CSV UTF-8" rather than plain "CSV" keeps accented characters intact.</p>
+<h2>Tips</h2>
+<ul>
+<li>Shorter content makes a less dense code that scans more easily at small sizes. Encode an ID or a short URL rather than a full paragraph.</li>
+<li>Scan a few codes from the preview with your phone before you print hundreds.</li>
+<li>Static codes made this way never expire: the data is in the pattern itself, not on a redirect server.</li>
+</ul>
+
+<div class="cta"><b>Make yours now.</b> Paste a column from your spreadsheet into the
+<a href="../#tool">free generator</a>: no sign-up, nothing uploaded, codes that never expire.</div>
+<h2>Related guides</h2><ul><li><a href="avery-5160-qr-code-labels.html">Print QR Codes on Avery 5160 Labels (30 per Sheet)</a></li><li><a href="qr-code-asset-tags.html">QR Code Asset Tags for Equipment Inventory</a></li><li><a href="qr-codes-from-google-sheets.html">Generate QR Codes from Google Sheets (No Add-on Needed)</a></li></ul>
+</main>
+<footer class="foot">
+  <p>Tagsheet · <a href="../guides/">Guides</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+  <p class="hint">"QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Avery is a trademark of its owner; Tagsheet is not affiliated with Avery.</p>
+</footer>
+</body>
+</html>

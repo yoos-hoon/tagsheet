@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate QR Codes from Google Sheets (No Add-on Needed) | Tagsheet</title>
+<meta name="description" content="Copy a column from Google Sheets and get one QR code per row, as images or printable labels. No add-on, no account, no data upload.">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Generate QR Codes from Google Sheets (No Add-on Needed)", "description": "Copy a column from Google Sheets and get one QR code per row, as images or printable labels. No add-on, no account, no data upload.", "dateModified": "2026-12-17"}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">▦</span> Tagsheet</a>
+  <nav><a href="../#tool">Generator</a><a href="../#pricing">Pricing</a><a href="../guides/">Guides</a><a href="../#faq">FAQ</a></nav>
+</header>
+<main class="article">
+<h1>Generate QR Codes from Google Sheets (No Add-on Needed)</h1>
+<p class="hint">Updated 2026-12-17</p>
+
+<p>Google Sheets add-ons for QR codes usually ask for access to your whole Drive. You can skip that.</p>
+<ol>
+<li>Select the column(s) in Google Sheets and copy.</li>
+<li>Paste into the <a href="../#tool">generator</a>. Columns come through tab-separated, so <code>{1}</code>, <code>{2}</code> refer to the first and second copied columns.</li>
+<li>Download PNGs in a ZIP, or a PDF of label sheets.</li>
+</ol>
+<p>Alternatively use <b>File &rarr; Download &rarr; Comma-separated values (.csv)</b> and upload the file.</p>
+<h2>Does Sheets have a built-in formula?</h2>
+<p>You'll see guides using <code>=IMAGE("https://chart.googleapis.com/...")</code>. Google deprecated that Image Charts API years ago, and any formula that calls an outside image service sends your data to it. Generating the codes locally avoids both problems.</p>
+
+<div class="cta"><b>Make yours now.</b> Paste a column from your spreadsheet into the
+<a href="../#tool">free generator</a>: no sign-up, nothing uploaded, codes that never expire.</div>
+<h2>Related guides</h2><ul><li><a href="do-qr-codes-expire.html">Do QR Codes Expire? Static vs Dynamic QR Codes Explained</a></li><li><a href="wifi-qr-code.html">Make a Wi-Fi QR Code for Guests</a></li><li><a href="qr-code-print-size.html">What Size Should a Printed QR Code Be?</a></li></ul>
+</main>
+<footer class="foot">
+  <p>Tagsheet · <a href="../guides/">Guides</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p>
+  <p class="hint">"QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Avery is a trademark of its owner; Tagsheet is not affiliated with Avery.</p>
+</footer>
+</body>
+</html>
